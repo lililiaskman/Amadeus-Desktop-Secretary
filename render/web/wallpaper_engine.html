@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amadeus Wallpaper Engine Scene</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #05070b url("/assets/images/amadeus_desktop_wallpaper.png") center/cover no-repeat;
+    }
+    #canvas-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    /* 确保 Pixi 创建的 canvas 不遮挡 body 背景图 */
+    #canvas-container canvas {
+      background: transparent !important;
+    }
+    .portrait-line {
+      position: fixed;
+      z-index: 4;
+      --portrait-accent: #ccb7ff;
+      width: min(364px, calc(100vw - 34px), max(236px, 29vw));
+      padding: 14px 24px 19px 19px;
+      border: 1px solid color-mix(in srgb, var(--portrait-accent) 74%, #18152a);
+      border-radius: 6px 22px 6px 16px;
+      background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--portrait-accent) 30%, #171124), #100e1a 74%);
+      box-shadow: 0 12px 34px #0106169c, 0 0 15px color-mix(in srgb, var(--portrait-accent) 25%, transparent);
+      font: 500 clamp(13px, 1.1vw, 19px)/1.65 "Microsoft YaHei", sans-serif;
+      color: #fcf6ff;
+      pointer-events: none;
+      isolation: isolate;
+    }
+    .portrait-line[hidden] { display: none; }
+    .portrait-line__art {
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 auto;
+      width: 76%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 68% 42%;
+      border-radius: inherit;
+      opacity: .88;
+      mask-image: linear-gradient(90deg, transparent, #0009 52%, black);
+    }
+    .portrait-line::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 22px;
+      width: 10px;
+      height: 10px;
+      border-left: 1px solid var(--portrait-accent);
+      border-bottom: 1px solid var(--portrait-accent);
+      background: #211631;
+      transform: rotate(45deg);
+    }
+    .portrait-line[data-side="left"]::before { left: auto; right: -6px; transform: rotate(225deg); }
+    .portrait-line::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 3px 18px 4px 12px;
+      border: 1px solid color-mix(in srgb, var(--portrait-accent) 28%, transparent);
+      background: linear-gradient(90deg, color-mix(in srgb, var(--portrait-accent) 58%, transparent), transparent 54%) left bottom / 100% 1px no-repeat;
+    }
+    .portrait-line__speaker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+      color: color-mix(in srgb, var(--portrait-accent) 79%, white);
+      font-size: .75em;
+      font-weight: 650;
+      letter-spacing: .08em;
+    }
+    .portrait-line__text {
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      border-radius: 4px;
+      background: #100e1acc;
+      padding: 3px 7px;
+      margin-left: -7px;
+      text-shadow: 0 1px 4px #090514;
+    }
+    .portrait-line__speaker[hidden] { display: none; }
+    .portrait-line__speaker::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--portrait-accent), transparent);
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <script>
+    (function () {
+      window.__DISABLE_RENDERER_SUBTITLE__ = true;
+      window.__DISABLE_RENDERER_WS__ = true;
+      var SCRIPTS = [
+        "/render/web/vendor/pixi.min.js",
+        "/render/web/vendor/pixi-basis-ktx2.global.js"
+      ];
+      SCRIPTS.push("/render/web/live2d_character.js");
+      SCRIPTS.push("/render/web/model_character.js");
+      SCRIPTS.push(
+        "/render/web/render_budget.js",
+        "/render/web/frame_store.js",
+        "/render/web/texture_cache.js",
+        "/render/web/frame_texture_backend.js",
+        "/render/web/renderer.js",
+        "/render/web/crt_canvas_surface.js",
+        "/render/web/portrait_motion.js",
+        "/render/web/wallpaper_scene.js",
+        "/render/web/wallpaper_engine_bridge.js"
+      );
+      var CACHE_BUST = String(Date.now());
+
+      function loadAt(i) {
+        if (i >= SCRIPTS.length) return;
+        var s = document.createElement("script");
+        var src = SCRIPTS[i];
+        if (src.indexOf("/render/web/vendor/") !== 0) {
+          src += "?v=" + CACHE_BUST;
+        }
+        s.src = src;
+        s.onload = function () { loadAt(i + 1); };
+        s.onerror = function () {
+          console.error("[WallpaperEngineLoader] failed to load: " + SCRIPTS[i]);
+          loadAt(i + 1);
+        };
+        document.head.appendChild(s);
+      }
+
+      loadAt(0);
+    })();
+  </script>
+</body>
+</html>

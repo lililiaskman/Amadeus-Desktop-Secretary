@@ -1,0 +1,30 @@
+{
+  "id": "tts_style_bert_vits2",
+  "title": { "en-US": "Style-Bert-VITS2", "zh-CN": "Style-Bert-VITS2" },
+  "description": {
+    "en-US": "Connect to the local server with a trained Mandarin model for each character.",
+    "zh-CN": "连接本机服务，每位角色使用各自训练好的中文声线。"
+  },
+  "desktop": true,
+  "section": "output",
+  "config": {
+    "STYLE_BERT_VITS2_URL": {
+      "type": "string",
+      "title": {"en-US": "Local endpoint", "zh-CN": "本机服务地址"},
+      "default": "http://127.0.0.1:5000"
+    }
+  },
+  "voice_backend": {
+    "id": "style_bert_vits2",
+    "label": {"en-US": "Style-Bert-VITS2", "zh-CN": "Style-Bert-VITS2"},
+    "deployment": "remote",
+    "factory": "tts.backends.style_bert_vits:StyleBertVITS2Backend",
+    "probe": "tts.backends.style_bert_vits:probe",
+    "summary": "Local HTTP adapter for Mandarin speaker and style checkpoints.",
+    "streaming": false,
+    "reference_conditioning": false,
+    "order": 8
+  },
+  "apply": "backend_restart",
+  "order": 8
+}

@@ -1,0 +1,8 @@
+{
+  "img_size": [1536, 1024],
+  "crt_corners": [[222, 1024], [222, 65], [1314, 65], [1314, 1024]],
+  "sprite_width_ratio": 0.98,
+  "crt_effects": false,
+  "keyboard_input_toggle_rect": [1024, 895, 202, 26],
+  "keyboard_composer_rect": [508, 913, 520, 90]
+}

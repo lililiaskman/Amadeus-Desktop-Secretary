@@ -1,0 +1,18 @@
+- id: llm-pi-ai
+  name: '@deepseek-ai/dsh-llm-pi-ai'
+  config:
+    providers:
+      huawei-maas:
+        displayName: 华为云 MaaS
+        api: openai-completions
+        baseURL: https://api.modelarts-maas.com/v2
+        apiKeyEnv: HUAWEI_MAAS_API_KEY
+        models:
+        - id: deepseek-v4.1-flash-1017
+          name: DeepSeek V4.1 Flash
+          contextWindow: 1000000
+- id: agent-default-model
+  name: '@deepseek-ai/dsh-agent-default-model'
+  config:
+    provider: huawei-maas
+    model: deepseek-v4.1-flash-1017

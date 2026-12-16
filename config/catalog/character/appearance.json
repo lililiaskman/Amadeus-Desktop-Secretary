@@ -1,0 +1,41 @@
+{
+  "id": "character_appearance",
+  "title": {
+    "en-US": "SpriteForge character and wallpaper",
+    "zh-CN": "SpriteForge 形象与壁纸"
+  },
+  "description": {
+    "en-US": "Choose each asset independently. Restart the backend and reopen the wallpaper to apply.",
+    "zh-CN": "可以分别选择形象和背景。保存后重启后端，再重新打开壁纸。"
+  },
+  "desktop": true,
+  "apply": "backend_restart",
+  "config": {
+    "AMADEUS_SPRITEFORGE_CHARACTER": {
+      "type": "enum",
+      "title": { "en-US": "SpriteForge character", "zh-CN": "SpriteForge 形象" },
+      "default": "kurisu",
+      "options": [
+        { "value": "kurisu", "label": { "en-US": "Original · Kurisu", "zh-CN": "原版 · 红莉栖" } },
+        { "value": "moonlit", "label": { "en-US": "Moonlit · Custom character", "zh-CN": "月夜 · 自定义形象" } }
+      ],
+      "description": {
+        "en-US": "The original Kurisu animation requires the official character asset pack.",
+        "zh-CN": "原版红莉栖动画需要安装官方角色资源包。"
+      }
+    },
+    "AMADEUS_WALLPAPER_SCENE": {
+      "type": "enum",
+      "title": { "en-US": "Wallpaper background", "zh-CN": "壁纸背景" },
+      "default": "original",
+      "options": [
+        { "value": "original", "label": { "en-US": "Original · CRT lab", "zh-CN": "原版 · CRT 实验室" } },
+        { "value": "moonlit", "label": { "en-US": "Moonlit terrace", "zh-CN": "月夜露台" } },
+        { "value": "rose", "label": { "en-US": "Rose cathedral", "zh-CN": "绯玫圣堂" } },
+        { "value": "astral", "label": { "en-US": "Amethyst observatory", "zh-CN": "紫晶星穹" } },
+        { "value": "tide", "label": { "en-US": "Sunken archive", "zh-CN": "沉海秘库" } },
+        { "value": "amber", "label": { "en-US": "Amber conservatory", "zh-CN": "琥珀云庭" } }
+      ]
+    }
+  }
+}
