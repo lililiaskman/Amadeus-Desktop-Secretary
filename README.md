@@ -1,12 +1,13 @@
 # Amadeus 桌面秘书换机版
 
-使用 Python 3.12。在 GitHub 的 Releases 页面下载 desktop-v1 中全部 16 个编号文件，放入同一个目录。保留原文件名。不要下载自动生成的 Source code 压缩包来替代这些资源。
-
-在新克隆的项目根目录执行以下命令。把 D:\AmadeusParts 换成下载目录。脚本会逐个校验分卷及完整包，恢复角色、动作、背景和 GPT-SoVITS 资源，跳过已有文件。
+使用 Windows、Python 3.12 和 GitHub CLI。请用有权访问此私有仓库的账号执行 gh auth login。在克隆后的项目根目录运行下列命令。下载中断后可重复执行，已下载的分卷会跳过。若校验提示某份损坏，只删除下载目录中对应的分卷再运行。
 
 ~~~powershell
-py -3.12 migration/restore.py D:\AmadeusParts
+gh release download desktop-v1 -R lililiaskman/Amadeus-Desktop-Secretary --pattern '*.zip.*' --dir ../AmadeusParts --skip-existing
+if ($LASTEXITCODE -eq 0) { py -3.12 migration/restore.py ../AmadeusParts }
 ~~~
+
+共 174 个分卷，合计约 5.8 GB。程序会先校验分卷和整包，再解压到项目中，保留已有文件。请预留至少 16 GB 临时空间及依赖安装空间。
 
 成功后跳过旧版 ZIP 解压步骤，从 [迁移说明](migration/迁移说明.md) 的安装 Python、uv 和 Node.js 开始。请在新机配置自己的华为云密钥。源项目的 GitHub Actions 已保存在 migration/disabled-workflows，避免换机上传时自动运行。
 
